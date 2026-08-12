@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redesign — Cost of 1 GB of Mobile Data in Every Country</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a class="back-link" href="../../">← Voltar ao portfólio</a>
+    <h1>Redesign — Custo de 1 GB de dados móveis por país</h1>
+    <h2>Visual Capitalist / Cable.co.uk — <i>Worldwide Mobile Data Pricing</i> (USD por 1 GB)</h2>
+
+    <div class="compare">
+        <div class="panel">
+            <h3>Visualização original</h3>
+            <p class="source">
+                Fonte: <a href="https://www.visualcapitalist.com/cost-of-mobile-data-in-every-country/"
+                          target="_blank" rel="noopener noreferrer">Visual Capitalist — <i>The Cost of 1 GB of Mobile Data in Every Country</i></a>
+                (dados Cable.co.uk, ~230 países)
+            </p>
+            <figure class="orig-single">
+                <img src="9.jpeg" alt="Bolhas-bandeira posicionadas verticalmente por preço — ~230 países amontoados na faixa $0-$5">
+                <figcaption>Bolhas-bandeira de tamanho fixo posicionadas pela posição Y (preço); ~230 países sobrepõem-se na faixa $0-$5, e as bandeiras dominam o canal de cor sem codificar o dado.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h3>Redesign (D3 + DuckDB) — Small multiples por continente</h3>
+            <p class="subnote">
+                <b>Cinco faixas horizontais, uma por continente</b>, todas no mesmo
+                eixo X (escala comum começando em zero — canal #1 de Cleveland-McGill).
+                Cada continente é um <b>card retangular</b> próprio, com beeswarm de
+                pontos (todos os países do continente) + legenda combinada listando os
+                <b>5 mais baratos e os 5 mais caros do continente</b>, numerados 1 a 10.
+                Os mesmos números aparecem dentro dos pontos correspondentes no
+                beeswarm — então o "①" da legenda da África é o mesmo Sudão que aparece
+                marcado com "①" no beeswarm. <b>Cada país recebe sua cor única</b>
+                seguindo a "família" do seu continente:
+                <span class="lg-afr">África = laranjas</span>,
+                <span class="lg-asi">Ásia = azuis</span>,
+                <span class="lg-eur">Europa = verdes</span>,
+                <span class="lg-ame">Américas = roxos</span>,
+                <span class="lg-oce">Oceania = ouros</span>.
+                Dentro de cada família, o tom varia por preço (claro = barato →
+                escuro = caro): assim cada um dos 155 países tem uma cor distinta, e a
+                cor sozinha já diz <i>continente + preço relativo dentro do continente</i>.
+                <b>Passe o mouse sobre qualquer ponto</b> (no gráfico ou na legenda) e um
+                painel flutuante mostra país, continente e preço.
+                <b>Linha vertical preta dentro de cada faixa</b> = mediana do continente.
+                Linhas verticais pontilhadas atravessam tudo, marcando as médias globais
+                por nº de operadoras (2 / 3 / 4+ redes).
+            </p>
+            <svg id="chart"></svg>
+            <div class="callouts">
+                <div class="callout">
+                    <span class="callout-num">~30.000%</span>
+                    <span class="callout-lbl">de diferença entre o país mais barato (Índia $0,09) e o mais caro (Malawi $27,41)</span>
+                </div>
+                <div class="callout">
+                    <span class="callout-num">$13,03 → $9,17 → $5,25</span>
+                    <span class="callout-lbl">preço médio cai conforme cresce o número de operadoras móveis (2 → 3 → 4+ redes)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="note">
+        <b>O que o redesign revela</b> que a infografia original esconde:
+        <b>a África cobre quase todo o espectro global sozinha</b> — Sudão ($0,63) e
+        Malawi ($27,41) estão no mesmo continente. A faixa de África é a única que
+        atravessa <i>todas as três linhas pontilhadas</i> (médias por nº de operadoras).
+        <b>A Ásia tem a mediana mais baixa</b> (o tick preto da mediana está mais à
+        esquerda que dos outros 4 continentes) — efeito de mercados gigantes e
+        competitivos (Índia, China). <b>Europa é bimodal:</b> mercados de massa baratos
+        (Itália $0,43, Ucrânia $0,46) convivem com nichos caros (Grécia $12,06, Chipre
+        $13,56). <b>Américas e Oceania são as mais homogêneas</b>, com poucos outliers.
+        (P1) ("Posição em escala comum é canal #1" + "Codificação redundante") + slide
+        8 (cor sequencial p/ quantitativo) + (P2) ("Sempre comece a escala do zero!")
+        + (P4) (~6 cores categóricas — aqui voltamos a 1 escala sequencial; small
+        multiples adicionam a categoria "continente" sem entulhar 1 painel).
+    </p>
+
+    <p class="note small">
+        <b>Amostra extraída:</b> 155 países da base bruta da Cable.co.uk
+        (planilha <code>Cost of 1GB of Data.xlsx</code> fornecida junto com o
+        enunciado). Os 5 mais baratos e os 5 mais caros batem exatamente com
+        os callouts "Top 5 Most/Least Expensive" da infografia original.
+    </p>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

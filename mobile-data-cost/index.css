@@ -1,0 +1,320 @@
+/* Paleta "telco/dados móveis": fundo levemente azulado-frio, barras em
+   gradiente sequencial OrRd (claro → escuro = barato → caro), accents
+   em índigo grafite para tipografia/eixos. Distinto do verde-âmbar-vermelho
+   do caso 8 (FDA) e da escala olive/sand do caso 7 (gastos militares). */
+body {
+    margin: 24px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1c1f29;
+    background: #f1f3f8;
+}
+
+h1 { font-size: 1.4em; margin: 0 0 4px 0; }
+h2 { font-size: 1.0em; margin: 0 0 8px 0; color: #4a5165; font-weight: normal; }
+h2 i { color: #3a3370; font-style: italic; }
+
+p.note {
+    font-size: 0.85em;
+    color: #4a5165;
+    max-width: 60em;
+    line-height: 1.5;
+}
+p.note b { color: #1c1f29; }
+p.note i { color: #3a3370; }
+p.note.small { font-size: 0.78em; max-width: 56em; color: #6b7383; font-style: italic; }
+p.note.small b { color: #4a5165; font-style: normal; }
+
+p.subnote {
+    font-size: 0.85em;
+    color: #4a5165;
+    margin: 0 0 14px 0;
+    line-height: 1.5;
+}
+p.subnote b { color: #1c1f29; }
+
+/* Mini-legenda inline na subnote — tom médio de cada "família" de continente */
+.lg-afr { color: #fff;     background: #f1742a; padding: 0 5px; border-radius: 2px; font-weight: 600; }
+.lg-asi { color: #fff;     background: #4b8acd; padding: 0 5px; border-radius: 2px; font-weight: 600; }
+.lg-eur { color: #fff;     background: #4ea14a; padding: 0 5px; border-radius: 2px; font-weight: 600; }
+.lg-ame { color: #fff;     background: #885aab; padding: 0 5px; border-radius: 2px; font-weight: 600; }
+.lg-oce { color: #1c1f29;  background: #d99d3c; padding: 0 5px; border-radius: 2px; font-weight: 600; }
+
+p.source {
+    font-size: 0.82em;
+    color: #4a5165;
+    margin: -2px 0 12px 0;
+    line-height: 1.45;
+}
+p.source a { color: #3a3370; text-decoration: none; border-bottom: 1px dotted #8a83b3; }
+p.source a:hover { color: #1a1547; border-bottom-style: solid; }
+
+.compare {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #d4d8e3;
+    border-radius: 4px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 0 rgba(28, 31, 41, 0.04);
+}
+
+.panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #3a3370;
+    border-bottom: 1px solid #e6e9f0;
+    padding-bottom: 6px;
+}
+
+.orig-single { margin: 0; }
+.orig-single img {
+    display: block;
+    margin: 0 auto;
+    max-width: 520px;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+.orig-single figcaption {
+    font-size: 0.82em;
+    color: #4a5165;
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+    max-width: 60em;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+svg#chart {
+    width: 100%;
+    height: 750px;
+    background: #fbfcfe;
+    display: block;
+}
+
+.zone-title { font-size: 11px; fill: #3a3370; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Tooltip flutuante p/ hover nos pontos do beeswarm. Anexado ao <body>
+   com position:absolute, pointer-events:none p/ não atrapalhar o cursor. */
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    z-index: 9999;
+    background: #1c1f29;
+    color: #ffffff;
+    padding: 7px 11px;
+    border-radius: 4px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    border-left: 3px solid #d97726;
+    min-width: 140px;
+    max-width: 220px;
+}
+.chart-tooltip .t-country {
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 1px;
+}
+.chart-tooltip .t-meta {
+    color: #a8aebf;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+.chart-tooltip .t-price {
+    font-weight: 700;
+    color: #ffce8a;
+    font-size: 13px;
+}
+
+svg#chart .swarm { transition: r 0.08s ease; }
+/* Todos os textos dentro do SVG são "transparentes" ao mouse — o hover atravessa
+   o texto e atinge as bolinhas embaixo. Resolve flicker do tooltip quando o
+   cursor passa exatamente sobre um número/rótulo. */
+svg#chart text { pointer-events: none; }
+
+.axis text { font-size: 11px; fill: #3a3370; }
+.axis path, .axis line { stroke: #c0c6d4; }
+.axis .tick line { stroke: #e6e9f0; }
+
+.bar-value { font-size: 10.5px; fill: #1c1f29; font-weight: 600; }
+.panel-title { font-size: 11px; fill: #4a5165; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.panel-sub   { font-size: 10px; fill: #6b7383; font-style: italic; }
+
+.callouts {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+.callout {
+    flex: 1 1 240px;
+    background: #f4f1fc;
+    border-left: 3px solid #3a3370;
+    padding: 10px 12px;
+    border-radius: 0 3px 3px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.callout-num {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #3a3370;
+    letter-spacing: -0.01em;
+}
+.callout-lbl {
+    font-size: 0.78em;
+    color: #4a5165;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   TEMA UNIFICADO PORTFOLIO A — Editorial Magazine
+   Paleta: terracota #b8392a + creme #f5efe6 + grafite #1c1f29
+   Tipografia: serif (Georgia) em h1/h3 + sans em body
+   Sobrescreve "page chrome" sem afetar internals do chart.
+   ============================================================ */
+body {
+    background: #f5efe6 !important;
+    color: #1c1f29 !important;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+    margin: 40px auto !important;
+    max-width: 1180px !important;
+    padding: 0 32px !important;
+    line-height: 1.55 !important;
+}
+h1 {
+    font-family: 'Georgia', 'Times New Roman', serif !important;
+    font-weight: 400 !important;
+    font-size: 2.1em !important;
+    letter-spacing: -0.012em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 6px 0 !important;
+    line-height: 1.15 !important;
+}
+h2 {
+    font-size: 0.95em !important;
+    color: #54616e !important;
+    font-weight: 400 !important;
+    margin: 0 0 22px 0 !important;
+    font-style: normal !important;
+    line-height: 1.45 !important;
+}
+h2 i { color: #b8392a !important; font-style: italic !important; }
+.compare { gap: 20px !important; margin-top: 20px !important; }
+.panel {
+    background: #ffffff !important;
+    border: 1px solid #ddd4c4 !important;
+    border-radius: 4px !important;
+    padding: 24px 28px !important;
+    box-shadow: 0 1px 0 rgba(28, 31, 41, 0.04) !important;
+}
+.panel h3 {
+    font-family: 'Georgia', serif !important;
+    font-weight: 400 !important;
+    font-size: 1.2em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 14px 0 !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #ede5cd !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+}
+p.source {
+    color: #54616e !important;
+    margin: -4px 0 14px 0 !important;
+    font-size: 0.84em !important;
+    line-height: 1.5 !important;
+}
+p.source a {
+    color: #b8392a !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted #d99488 !important;
+}
+p.source a:hover {
+    color: #7a1d12 !important;
+    border-bottom-style: solid !important;
+}
+p.note {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    max-width: 64em !important;
+    margin: 18px 0 !important;
+}
+p.note b { color: #1c1f29 !important; }
+p.subnote {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    margin: 0 0 16px 0 !important;
+}
+p.subnote b { color: #1c1f29 !important; }
+
+/* === Polimento === */
+svg#chart .card {
+    filter: drop-shadow(0 1px 3px rgba(28, 31, 41, 0.06));
+    transition: filter 0.2s ease;
+}
+svg#chart .card:hover {
+    filter: drop-shadow(0 4px 12px rgba(28, 31, 41, 0.12));
+}
+.swarm {
+    transition: r 0.15s ease, filter 0.15s ease;
+}
+.swarm:hover {
+    filter: drop-shadow(0 2px 4px rgba(28, 31, 41, 0.28)) brightness(1.06);
+}
+.card-x-axis text {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+/* === Polimento dos painéis — sombra mais polida === */
+.panel {
+    box-shadow: 0 2px 12px -4px rgba(28, 31, 41, 0.08), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+    transition: box-shadow 0.25s ease !important;
+}
+.panel:hover {
+    box-shadow: 0 6px 24px -8px rgba(28, 31, 41, 0.16), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+}
+.panel h3 {
+    border-bottom: 1px solid #ddd4c4 !important;
+}
+
+/* === Back-link (botão "voltar ao portfólio") — Editorial === */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    background: #ffffff;
+    border: 1px solid #ddd4c4;
+    border-radius: 4px;
+    color: #b8392a;
+    text-decoration: none;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 0.92em;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(28, 31, 41, 0.05);
+}
+.back-link:hover {
+    background: #faf5ec;
+    transform: translateX(-3px);
+    box-shadow: 0 3px 8px rgba(28, 31, 41, 0.12);
+    color: #7a1d12;
+}

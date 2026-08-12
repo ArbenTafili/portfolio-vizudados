@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redesign — FDA Inspections by Product Type & Classification</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a class="back-link" href="../../">← Voltar ao portfólio</a>
+    <h1>Redesign — Inspeções da FDA por tipo de produto e classificação</h1>
+    <h2>FDA Inspections Database (FY 2009-2026, 264.641 inspeções)</h2>
+
+    <div class="compare">
+        <div class="panel">
+            <h3>Visualização original</h3>
+            <p class="source">
+                Fonte: <a href="https://datadashboard.fda.gov/ora/cd/inspections.htm"
+                          target="_blank" rel="noopener noreferrer">FDA Data Dashboard — <i>Inspections</i></a>
+                (Tableau Public, FY 2009-2026)
+            </p>
+            <figure class="orig-single">
+                <img src="8.1.png" alt="Stacked bar chart: 6 tipos de produto no X, totais empilhados por classificação (NAI/VAI/OAI)">
+                <figcaption>Stacked bar — Food/Cosmetics em 186k esmaga as outras barras; comparar a fatia central (VAI) entre tipos vira chute (baseline não-alinhada).</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h3>Redesign (D3 + DuckDB) — Dois painéis coordenados</h3>
+            <p class="subnote">
+                <b>Painel esquerdo:</b> número total de inspeções por tipo de produto
+                (ordenado, posição em escala comum — canal #1 do Cleveland-McGill).
+                <b>Painel direito:</b> proporção 100% empilhada da classificação
+                (<span class="lg-nai">NAI</span>/<span class="lg-vai">VAI</span>/<span class="lg-oai">OAI</span>) — todas as barras
+                normalizadas pra mesma largura, o que <b>iguala visualmente</b> Tobacco
+                (685 inspeções) e Food/Cosmetics (143k) na leitura de <i>taxa de citação</i>.
+                Ambos os painéis compartilham o eixo Y (tipo de produto), permitindo
+                ler magnitude e proporção lado a lado.
+            </p>
+            <svg id="chart"></svg>
+        </div>
+    </div>
+
+    <p class="note">
+        <b>O que o redesign revela</b> que o stacked bar original esconde:
+        <b>Drugs tem a maior taxa de VAI (46,7%) — quase metade das inspeções de
+        medicamentos gera alguma ação voluntária</b>, contra apenas 32% em Food/Cosm
+        e 18% em Biologics. <b>OAI (ação oficial, classificação mais grave) é 6,9%
+        em Drugs e 6,2% em Devices, vs 0,9% em Biologics.</b> No stacked bar com
+        eixo absoluto, as fatias finas de OAI ficam invisíveis dentro do imenso bloco
+        de Food/Cosm; aqui, com 100% normalizado, a comparação de taxa entre tipos
+        de produto é direta — (P1) ("Posição em escala comum é canal #1") +
+        (P2) ("Sempre comece a escala do zero!" + crítica a stacked bar com
+        baseline não-alinhada).
+    </p>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

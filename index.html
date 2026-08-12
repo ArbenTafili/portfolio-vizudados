@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho 01 — Redesigns de Visualizações</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="kicker">Visualização de Dados · 2026.1 SI · Trabalho 01</p>
+            <h1>Cinco visualizações<br>refeitas pelos princípios.</h1>
+            <p class="byline">
+                <span class="byline-label">Alunos:</span>
+                <strong>Arben Tafili</strong> &middot; <strong>Giovana Nogueira</strong>
+            </p>
+            <p class="lead">
+                Curadoria de cinco peças da mídia e meios técnicos cuja escolha de
+                <em>marcadores</em> e <em>canais visuais</em> obscurece a história nos
+                dados. Cada redesign segue o framework <strong>What / Why / How</strong>
+                de Tamara Munzner e o <strong>Ranking de Eficácia de Canais</strong>:
+                posição em escala comum &gt; comprimento &gt; ângulo &gt; área.
+            </p>
+            <div class="meta-row">
+                <span class="meta-item"><strong>D3.js</strong> v7 (sem bibliotecas auxiliares)</span>
+                <span class="meta-item">·</span>
+                <span class="meta-item"><strong>DuckDB-wasm</strong> v1.29 (manipulação de dados)</span>
+                <span class="meta-item">·</span>
+                <span class="meta-item"><strong>Vite</strong> v6 (bundler)</span>
+            </div>
+            <p class="run">
+                Para abrir um caso: <code>cd ./&lt;caso&gt;</code> &nbsp;→&nbsp; <code>npm install &amp;&amp; npm run dev</code>
+            </p>
+        </div>
+    </header>
+
+    <section class="manifesto">
+        <h2>Os seis princípios que guiaram as escolhas</h2>
+        <p>
+            Cada caso foi avaliado contra a mesma lista curta de princípios, destilados
+            das aulas de canais visuais (Cleveland-McGill, Munzner) e gráficos
+            fundamentais. O original viola algum deles; o redesign retoma. Os textos
+            de cada caso referenciam essa lista por número — <strong>(P1)</strong>,
+            <strong>(P2)</strong>, etc.
+        </p>
+        <ol class="principles">
+            <li><strong>Posição em escala comum é o canal mais eficaz.</strong> Para comparar magnitudes, use posição (canal #1 de Cleveland-McGill) antes de qualquer outra coisa.</li>
+            <li><strong>Comece a escala do zero em bar charts.</strong> Cortar a baseline distorce a comparação visual e mente sobre proporções.</li>
+            <li><strong>Área e volume são canais perceptualmente fracos.</strong> Prefira comprimento (length, 1D) sempre que possível. Treemaps e bolhas pagam esse preço.</li>
+            <li><strong>Cor categórica funciona até ~6 matizes.</strong> Acima disso, o olho perde discriminabilidade. Quando há mais categorias, agrupe ou troque o canal.</li>
+            <li><strong>Cor sequencial codifica magnitude ordenada; categórica codifica identidade.</strong> Não inverta o uso — confunde a leitura imediatamente.</li>
+            <li><strong>Para duas categóricas + uma quantitativa, use matrix view (heatmap).</strong> É a forma canônica para esse padrão de dados.</li>
+        </ol>
+    </section>
+
+    <main class="cases">
+        <article class="case">
+            <div class="case-number">01</div>
+            <a class="card" href="./ai-startups/dist/">
+                <div class="case-cover">
+                    <img src="./ai-startups/ImgOriginal.png" alt="Original — Periodic Table of AI Startups">
+                </div>
+                <div class="case-body">
+                    <p class="case-source">Voronoi · Fev 2026</p>
+                    <h3>The Periodic Table of AI Startups</h3>
+                    <p class="case-problem">
+                        Layout de "tabela periódica" coloca 14 categorias em posições
+                        2D <em>arbitrárias</em>. Cada célula carrega 4 atributos
+                        empilhados (sigla, funding, count, growth%, trend). Posição não
+                        codifica nada; cor mistura categoria e identidade.
+                    </p>
+                    <p class="case-solution">
+                        <strong>→</strong> Pequenos múltiplos de bar chart horizontal,
+                        um painel por grupo (Foundation / Horizontal / Vertical /
+                        Emerging). Posição em escala comum recupera o canal #1.
+                    </p>
+                    <p class="case-slides">Princípios P1 · P2 · P4</p>
+                </div>
+            </a>
+        </article>
+
+        <article class="case">
+            <div class="case-number">02</div>
+            <a class="card" href="./union-membership/dist/">
+                <div class="case-cover">
+                    <img src="./union-membership/data/2.1.png" alt="Original — It Pays To Join A Union (Mona Chalabi)">
+                </div>
+                <div class="case-body">
+                    <p class="case-source">The Guardian · Mona Chalabi · 2019</p>
+                    <h3>It Pays To Join A Union</h3>
+                    <p class="case-problem">
+                        Ilustração: duas faixas em forma de <em>braços diagonais</em>
+                        com mãos pintadas no fim. Salário codificado por tilt/angle
+                        (canal #3-4 de Munzner) e por posição arbitrária dos braços.
+                        Mãos com unhas vermelhas competem pelo canal mais saliente.
+                    </p>
+                    <p class="case-solution">
+                        <strong>→</strong> Line chart pequenos múltiplos (geral · por
+                        gênero · por raça-origem), eixo X-Y compartilhado. Tendência
+                        temporal recupera posição em escala comum em ambos os eixos.
+                    </p>
+                    <p class="case-slides">Princípios P1 · P2 · P4</p>
+                </div>
+            </a>
+        </article>
+
+        <article class="case">
+            <div class="case-number">03</div>
+            <a class="card" href="./life-at-war/dist/">
+                <div class="case-cover">
+                    <img src="./life-at-war/data/6.3.jpeg" alt="Original — How much of your life the US has been at war">
+                </div>
+                <div class="case-body">
+                    <p class="case-source">Washington Post · 2019</p>
+                    <h3>How much of your life the US has been at war</h3>
+                    <p class="case-problem">
+                        95 mini-donuts em grade (um por geração de 1926 a 2020).
+                        (P2) critica explicitamente pizza com muitas fatias e
+                        múltiplas pizzas em grade — baseline não-alinhada (canal #2)
+                        quando podia ser canal #1.
+                    </p>
+                    <p class="case-solution">
+                        <strong>→</strong> Line chart único 1900-2025 com faixas de
+                        guerra anotadas (Vietnam, Iraque, Afeganistão...), endpoint
+                        labels e leader lines. Tempo no eixo X, % no Y.
+                    </p>
+                    <p class="case-slides">Princípios P1 · P2 · P4</p>
+                </div>
+            </a>
+        </article>
+
+        <article class="case">
+            <div class="case-number">04</div>
+            <a class="card" href="./fda-citations/dist/">
+                <div class="case-cover">
+                    <img src="./fda-citations/data/8.1.png" alt="Original — FDA Inspections stacked bar">
+                </div>
+                <div class="case-body">
+                    <p class="case-source">FDA Data Dashboard · FY2009–2026</p>
+                    <h3>FDA Inspections by Product Type</h3>
+                    <p class="case-problem">
+                        Stacked bar absoluto. Food/Cosmetics (143k inspeções) esmaga
+                        as outras barras visualmente. A fatia VAI do meio fica em
+                        <em>baseline não-alinhada</em> (canal #2) — comparar a taxa
+                        de "ação voluntária" entre tipos é impossível.
+                    </p>
+                    <p class="case-solution">
+                        <strong>→</strong> Dois painéis coordenados: totais (canal #1)
+                        à esquerda + 100% empilhado normalizado à direita, eixo Y
+                        compartilhado. Revela que Drugs tem 46,7% de VAI — invisível
+                        no original.
+                    </p>
+                    <p class="case-slides">Princípios P1 · P2 · P5</p>
+                </div>
+            </a>
+        </article>
+
+        <article class="case">
+            <div class="case-number">05</div>
+            <a class="card" href="./mobile-data-cost/dist/">
+                <div class="case-cover">
+                    <img src="./mobile-data-cost/data/9.jpeg" alt="Original — Cost of Mobile Data flag bubbles">
+                </div>
+                <div class="case-body">
+                    <p class="case-source">Visual Capitalist · Cable.co.uk · 2019</p>
+                    <h3>The Cost of 1 GB of Mobile Data</h3>
+                    <p class="case-problem">
+                        155 bolhas com bandeiras nacionais empilhadas verticalmente
+                        por preço. Bandeiras (decoração) ocupam o canal mais saliente
+                        (cor + forma) mas <em>não codificam o preço</em>. ~80% dos
+                        países amontoam-se na faixa $0–$5, sobrepondo bandeiras.
+                    </p>
+                    <p class="case-solution">
+                        <strong>→</strong> Small multiples por continente, beeswarm
+                        com d3-force, cor única por país (espectro do continente),
+                        tooltip flutuante. Os 5 mais caros + 5 mais baratos de cada
+                        continente recebem ID numérico nas bolinhas.
+                    </p>
+                    <p class="case-slides">Princípios P1 · P2 · P4 · P5</p>
+                </div>
+            </a>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <p class="footer-title">Sobre este conjunto</p>
+                <p>
+                    Cinco casos em que o original violava princípios diretos dos
+                    princípios visuais (Cleveland-McGill / Munzner) e o redesign muda
+                    o tipo de gráfico para um canal visual mais efetivo. Cada
+                    caso tem seu próprio <code>relatorio.md</code> com What / Why
+                    / How detalhado.
+                </p>
+            </div>
+            <div>
+                <p class="footer-title">Implementação</p>
+                <p>
+                    D3.js v7 + DuckDB-wasm v1.29 + Vite v6. Sem outras
+                    bibliotecas de visualização (conforme enunciado). Cada caso
+                    é um projeto Vite independente; rode com
+                    <code>npm install &amp;&amp; npm run dev</code>.
+                </p>
+            </div>
+            <div>
+                <p class="footer-title">Referências</p>
+                <p>
+                    Munzner, T. (2014). <em>Visualization Analysis and Design</em>. CRC Press.<br>
+                    Makeover Monday · FiveThirtyEight · Voronoi · The Guardian Datablog
+                </p>
+            </div>
+        </div>
+        <p class="footer-bottom">Arben Tafili &middot; Giovana Nogueira &middot; Visualização de Dados 2026.1</p>
+    </footer>
+</body>
+</html>

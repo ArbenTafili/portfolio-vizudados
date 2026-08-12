@@ -1,0 +1,332 @@
+/* Paleta diferente do #1 e do que tinha no #2 antigo: tons creme/sépia
+   conectando com a estética editorial do original (sem copiar os braços). */
+body {
+    margin: 24px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1f1a17;
+    background: #fbf6ee;
+}
+
+h1 { font-size: 1.4em; margin: 0 0 4px 0; }
+h2 { font-size: 1.0em; margin: 0 0 8px 0; color: #5d544c; font-weight: normal; }
+p.note { font-size: 0.85em; color: #5d544c; max-width: 60em; line-height: 1.45; }
+p.note b { color: #1f1a17; }
+p.note code { background: #efe6d6; padding: 1px 5px; border-radius: 3px; font-size: 0.95em; }
+
+/* Layout vertical full-width (mesmo padrão do #1). */
+.compare {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e0d6c4;
+    border-radius: 6px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 0 rgba(31, 26, 23, 0.04);
+}
+
+.panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6e5e4b;
+    border-bottom: 1px solid #f0e6d2;
+    padding-bottom: 6px;
+}
+
+/* Linha de atribuição: site da publicação original + fonte de dados.
+   Em tom terra/sépia harmonizando com o resto do projeto. */
+p.source {
+    font-size: 0.82em;
+    color: #6e5e4b;
+    margin: -2px 0 12px 0;
+    line-height: 1.45;
+}
+p.source a {
+    color: #8a4a1e;
+    text-decoration: none;
+    border-bottom: 1px dotted #d0a874;
+}
+p.source a:hover {
+    color: #5e3210;
+    border-bottom-style: solid;
+}
+
+/* As 3 imagens do original lado-a-lado (grid responsivo). */
+.originals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.originals figure { margin: 0; }
+.originals img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    background: #fff;
+}
+.originals figcaption {
+    font-size: 0.78em;
+    color: #6e5e4b;
+    text-align: center;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* Sub-charts dos 3 painéis pequenos múltiplos. */
+.subchart { margin-top: 14px; }
+.subchart:first-of-type { margin-top: 2px; }
+.subchart h4 {
+    margin: 0 0 4px 0;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: #3a2f25;
+}
+.subchart h4 .meta {
+    font-weight: 400;
+    font-size: 0.85em;
+    color: #8a7c6b;
+    margin-left: 6px;
+}
+
+/* Mini-legenda inline com swatch de linha sólida/tracejada — só nos painéis
+   onde os rótulos do gráfico abreviam o status sindical para "U" / "NU".
+   No painel 1 (Geral) os rótulos já escrevem por extenso, dispensa legenda. */
+.subchart h4 .legend {
+    font-size: 0.8em;
+    color: #6e5e4b;
+    font-weight: 400;
+    margin-left: 14px;
+    white-space: nowrap;
+}
+.subchart h4 .legend .swatch {
+    display: inline-block;
+    width: 22px;
+    height: 0;
+    vertical-align: middle;
+    margin: 0 5px 0 8px;
+    border-top: 2px solid #3a2f25;
+}
+.subchart h4 .legend .swatch.swatch-dashed {
+    border-top-style: dashed;
+}
+.subchart h4 .legend .lbl {
+    vertical-align: middle;
+}
+
+.subchart svg {
+    width: 100%;
+    background: #fffaf0;
+    border: 1px solid #efe6d6;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Alturas pensadas para o nº de séries — mais séries, menos espaço por série,
+   mas eixo Y compartilhado garante que todos os 3 são lidos juntos. */
+#chart-overall { height: 200px; }   /* 2 séries */
+#chart-sex     { height: 240px; }   /* 4 séries */
+#chart-race    { height: 280px; }   /* 6 séries */
+
+.axis text { font-size: 11px; fill: #3a2f25; }
+.axis path, .axis line { stroke: #c4b6a0; }
+.axis .tick line { stroke: #f0e6d2; }   /* grid sutil */
+
+.series-line { fill: none; stroke-width: 2; }
+.series-line.dashed { stroke-dasharray: 5 4; }
+
+.series-label { font-size: 9.5px; font-weight: 500; letter-spacing: -0.1px; }
+.series-label.muted { fill: #6e5e4b; }
+
+/* Recessed em torno das labels do fim da linha p/ destacar do grid. */
+.series-label-bg { fill: #fffaf0; stroke: none; opacity: 0.85; }
+
+/* ============================================================
+   TEMA UNIFICADO PORTFOLIO A — Editorial Magazine
+   Paleta: terracota #b8392a + creme #f5efe6 + grafite #1c1f29
+   Tipografia: serif (Georgia) em h1/h3 + sans em body
+   Sobrescreve "page chrome" sem afetar internals do chart.
+   ============================================================ */
+body {
+    background: #f5efe6 !important;
+    color: #1c1f29 !important;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+    margin: 40px auto !important;
+    max-width: 1180px !important;
+    padding: 0 32px !important;
+    line-height: 1.55 !important;
+}
+h1 {
+    font-family: 'Georgia', 'Times New Roman', serif !important;
+    font-weight: 400 !important;
+    font-size: 2.1em !important;
+    letter-spacing: -0.012em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 6px 0 !important;
+    line-height: 1.15 !important;
+}
+h2 {
+    font-size: 0.95em !important;
+    color: #54616e !important;
+    font-weight: 400 !important;
+    margin: 0 0 22px 0 !important;
+    font-style: normal !important;
+    line-height: 1.45 !important;
+}
+h2 i { color: #b8392a !important; font-style: italic !important; }
+.compare { gap: 20px !important; margin-top: 20px !important; }
+.panel {
+    background: #ffffff !important;
+    border: 1px solid #ddd4c4 !important;
+    border-radius: 4px !important;
+    padding: 24px 28px !important;
+    box-shadow: 0 1px 0 rgba(28, 31, 41, 0.04) !important;
+}
+.panel h3 {
+    font-family: 'Georgia', serif !important;
+    font-weight: 400 !important;
+    font-size: 1.2em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 14px 0 !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #ede5cd !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+}
+p.source {
+    color: #54616e !important;
+    margin: -4px 0 14px 0 !important;
+    font-size: 0.84em !important;
+    line-height: 1.5 !important;
+}
+p.source a {
+    color: #b8392a !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted #d99488 !important;
+}
+p.source a:hover {
+    color: #7a1d12 !important;
+    border-bottom-style: solid !important;
+}
+p.note {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    max-width: 64em !important;
+    margin: 18px 0 !important;
+}
+p.note b { color: #1c1f29 !important; }
+p.subnote {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    margin: 0 0 16px 0 !important;
+}
+p.subnote b { color: #1c1f29 !important; }
+
+/* === Hover interaction (3 painéis compartilham 1 tooltip) === */
+.hover-guideline {
+    stroke: #8c2a1a;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    pointer-events: none;
+}
+.hover-dot {
+    pointer-events: none;
+}
+.hover-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    background: #1e2738;
+    color: #f5efe6;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 4px 14px rgba(28, 39, 56, 0.32);
+    border-left: 3px solid #c0653a;
+    opacity: 0;
+    transition: opacity 0.08s ease;
+    max-width: 320px;
+    min-width: 200px;
+}
+.hover-tooltip.visible { opacity: 1; }
+.hover-tooltip .t-year {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(245, 239, 230, 0.18);
+}
+.hover-tooltip .t-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.hover-tooltip .t-row {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    font-size: 11.5px;
+}
+.hover-tooltip .t-swatch {
+    width: 14px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 1px;
+}
+.hover-tooltip .t-name {
+    color: #f5efe6;
+}
+.hover-tooltip .t-val {
+    color: #ffce8a;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* === Polimento dos painéis — sombra mais polida === */
+.panel {
+    box-shadow: 0 2px 12px -4px rgba(28, 31, 41, 0.08), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+    transition: box-shadow 0.25s ease !important;
+}
+.panel:hover {
+    box-shadow: 0 6px 24px -8px rgba(28, 31, 41, 0.16), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+}
+.panel h3 {
+    border-bottom: 1px solid #ddd4c4 !important;
+}
+
+/* === Back-link (botão "voltar ao portfólio") — Editorial === */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    background: #ffffff;
+    border: 1px solid #ddd4c4;
+    border-radius: 4px;
+    color: #b8392a;
+    text-decoration: none;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 0.92em;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(28, 31, 41, 0.05);
+}
+.back-link:hover {
+    background: #faf5ec;
+    transform: translateX(-3px);
+    box-shadow: 0 3px 8px rgba(28, 31, 41, 0.12);
+    color: #7a1d12;
+}

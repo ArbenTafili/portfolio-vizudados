@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redesign — Periodic Table of AI Startups</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a class="back-link" href="../../">← Voltar ao portfólio</a>
+    <h1>Redesign — The Periodic Table of AI Startups</h1>
+    <h2>Voronoi (Fev/2026) — 14 categorias de empresas de IA, investimento e crescimento</h2>
+
+    <div class="compare">
+        <div class="panel">
+            <h3>Visualização original</h3>
+            <p class="source">
+                Fonte: <a href="https://www.voronoiapp.com/investing/The-Periodic-Table-of-AI-Startups--14-categories-of-AI-companies-foundedfunded-Feb-2025-Feb-2026-7663"
+                          target="_blank" rel="noopener noreferrer">Voronoi — <i>The Periodic Table of AI Startups</i> (Fev/2026)</a>
+            </p>
+            <img src="ImgOriginal.png" alt="Gráfico original da Voronoi">
+        </div>
+
+        <div class="panel">
+            <h3>Redesign (D3 + DuckDB)</h3>
+
+            <div class="subchart">
+                <h4>Foundation Layer <span class="meta">— modelos e infraestrutura</span></h4>
+                <svg id="chart-foundation"></svg>
+            </div>
+
+            <div class="subchart">
+                <h4>Horizontal AI <span class="meta">— produtos amplos</span></h4>
+                <svg id="chart-horizontal"></svg>
+            </div>
+
+            <div class="subchart">
+                <h4>Vertical AI <span class="meta">— foco em setor</span></h4>
+                <svg id="chart-vertical"></svg>
+            </div>
+
+            <div class="subchart">
+                <h4>Emerging &amp; Frontier <span class="meta">— em alta</span></h4>
+                <svg id="chart-emerging"></svg>
+            </div>
+        </div>
+    </div>
+
+    <p class="note">
+        Pequenos múltiplos por grupo do ecossistema (Foundation / Horizontal / Vertical / Emerging),
+        cada um com barras horizontais ordenadas por funding. <b>Eixo X compartilhado entre os 4
+        painéis</b>, então magnitudes são comparáveis: Foundation Models domina $80B sozinho — algo
+        que a tabela periódica original esconde no layout decorativo.
+    </p>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redesign — How much of your life the U.S. has been at war</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a class="back-link" href="../../">← Voltar ao portfólio</a>
+    <h1>Redesign — How much of your life the U.S. has been at war</h1>
+    <h2>Washington Post — % da vida que cada coorte (1905–2019) viveu enquanto os EUA estavam em guerra</h2>
+
+    <div class="compare">
+        <div class="panel">
+            <h3>Visualização original</h3>
+            <p class="source">
+                Fonte: <a href="https://www.washingtonpost.com/national/2019/11/11/how-much-your-life-united-states-has-been-war/"
+                          target="_blank" rel="noopener noreferrer">The Washington Post — <i>How much of your life the U.S. has been at war</i></a>
+                (Mary Kay Magistad e Bonnie Berkowitz, 11/11/2019)
+            </p>
+            <figure class="orig-single">
+                <img src="6.3.jpeg" alt="Tabela com 115 mini-donuts, um por ano de nascimento de 1905 a 2019">
+                <figcaption>115 mini-donuts — um por ano de nascimento (1905-2019). Cada donut codifica a % da vida em guerra via ângulo.</figcaption>
+            </figure>
+        </div>
+
+        <div class="panel">
+            <h3>Redesign (D3 + DuckDB) — Line chart de coortes</h3>
+            <p class="subnote">
+                Linha simples: X = ano de nascimento, Y = % da vida que os EUA estiveram em guerra.
+                Substitui os <b>115 mini-donuts</b> (115 ângulos para comparar olhômetro) por
+                <b>uma curva única</b> que codifica a tendência em posição (canal #1 de
+                Cleveland-McGill, (P1)). As <b>faixas verticais granada</b> demarcam
+                o calendário das principais guerras dos EUA, com os rótulos empilhados em
+                duas linhas para evitar sobreposição quando guerras ocorrem simultaneamente
+                (ex.: Afghanistan e Iraq).
+            </p>
+            <svg id="chart"></svg>
+            <div id="hover-tooltip" class="hover-tooltip"></div>
+            <div id="wars-legend" class="wars-legend"></div>
+        </div>
+    </div>
+
+    <p class="note">
+        O original (6.3) é uma <b>tabela com 115 mini-donuts</b>, um por ano de nascimento. Cada
+        donut codifica a % em ângulo (canal #4 de Cleveland-McGill, (P1)), <i>e</i> o
+        leitor tem que comparar 115 ângulos com olhômetro pra perceber tendência. O (P2)
+        já critica pizza pra ranking ("Quem tem a maior fatia de mercado?") — o problema escala
+        ao quadrado com 115 pizzas. A linha aqui usa posição em escala comum (canal #1) e
+        torna a tendência (vida em guerra cai dos nascidos em 1905 até ~1945, e depois cresce
+        monotônica até 100% pra quem nasceu em 2017-19) em leitura imediata.
+    </p>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

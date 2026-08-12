@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Redesign — It Pays To Join A Union</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <a class="back-link" href="../../">← Voltar ao portfólio</a>
+    <h1>Redesign — It Pays To Join A Union</h1>
+    <h2>The Guardian / Mona Chalabi — salário semanal mediano (BLS 2000-2018) por status sindical</h2>
+
+    <div class="compare">
+        <div class="panel">
+            <h3>Visualização original</h3>
+            <p class="source">
+                Fonte: <a href="https://www.theguardian.com/news/datablog/2019/nov/24/how-much-does-union-membership-benefit-americas-workers"
+                          target="_blank" rel="noopener noreferrer">The Guardian — <i>How much does union membership benefit America's workers?</i></a>
+                (ilustrações de Mona Chalabi, 24/11/2019)
+            </p>
+            <div class="originals">
+                <figure>
+                    <img src="2.1.png" alt="Original — Union vs Non-Union (braços diagonais)">
+                    <figcaption>It Pays To Join A Union…</figcaption>
+                </figure>
+                <figure>
+                    <img src="2.2.png" alt="Original — por gênero (4 braços)">
+                    <figcaption>Whether You're A Man Or A Woman</figcaption>
+                </figure>
+                <figure>
+                    <img src="2.3.png" alt="Original — por raça/origem (6 braços)">
+                    <figcaption>Whether You're White, Hispanic Or Black</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Redesign (D3 + DuckDB)</h3>
+
+            <div id="hover-tooltip" class="hover-tooltip"></div>
+
+            <div class="subchart">
+                <h4>Geral <span class="meta">— todos os trabalhadores 16+</span></h4>
+                <svg id="chart-overall"></svg>
+            </div>
+
+            <div class="subchart">
+                <h4>Por gênero <span class="meta">— Homem / Mulher</span>
+                    <span class="legend">
+                        <span class="swatch swatch-solid"></span><span class="lbl">U = Sindicalizado</span>
+                        <span class="swatch swatch-dashed"></span><span class="lbl">NU = Não-sindicalizado</span>
+                    </span>
+                </h4>
+                <svg id="chart-sex"></svg>
+            </div>
+
+            <div class="subchart">
+                <h4>Por raça/origem <span class="meta">— White / Hispanic / Black</span>
+                    <span class="legend">
+                        <span class="swatch swatch-solid"></span><span class="lbl">U = Sindicalizado</span>
+                        <span class="swatch swatch-dashed"></span><span class="lbl">NU = Não-sindicalizado</span>
+                    </span>
+                </h4>
+                <svg id="chart-race"></svg>
+            </div>
+        </div>
+    </div>
+
+    <p class="note">
+        Pequenos múltiplos de gráfico de linha — padrão do <code>curso-vis-master/17 - time (multiple line charts)</code>.
+        Os 3 painéis compartilham eixo X (anos 2000-2018) e eixo Y ($ semanal): magnitudes ficam comparáveis
+        entre painéis, coisa que o original separado em 3 ilustrações não permitia. <b>Linha sólida = membro de
+        sindicato; linha tracejada = não-sindicalizado.</b> Cor codifica o subgrupo (gênero ou raça/origem) e
+        o estilo do traço codifica o status sindical — encoding redundante e separável, como recomendado em
+        [(P1).pdf — Separabilidade]. As "linhas" do original tinham largura variável e ambígua; aqui o
+        canal é posição em escala comum (canal #1 de Cleveland-McGill).
+    </p>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

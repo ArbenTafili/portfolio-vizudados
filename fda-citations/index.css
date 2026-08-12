@@ -1,0 +1,244 @@
+/* Paleta institucional/regulatória — cinza-azulado frio como fundo,
+   barras em slate-blue profundo, accents âmbar/verde/vermelho para
+   as 3 classificações (NAI/VAI/OAI). */
+body {
+    margin: 24px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a2733;
+    background: #eef1f4;
+}
+
+h1 { font-size: 1.4em; margin: 0 0 4px 0; }
+h2 { font-size: 1.0em; margin: 0 0 8px 0; color: #54616e; font-weight: normal; }
+h2 i { color: #2d4a64; font-style: italic; }
+p.note { font-size: 0.85em; color: #54616e; max-width: 60em; line-height: 1.5; }
+p.note b { color: #1a2733; }
+p.note i { color: #2d4a64; }
+
+p.subnote {
+    font-size: 0.85em;
+    color: #54616e;
+    margin: 0 0 14px 0;
+    line-height: 1.5;
+}
+p.subnote b { color: #1a2733; }
+p.subnote i { color: #2d4a64; }
+
+/* Cores inline para as classificações no texto da subnote */
+.lg-nai { color: #2e8a4a; font-weight: 600; }
+.lg-vai { color: #d97726; font-weight: 600; }
+.lg-oai { color: #b8392a; font-weight: 600; }
+
+p.source {
+    font-size: 0.82em;
+    color: #54616e;
+    margin: -2px 0 12px 0;
+    line-height: 1.45;
+}
+p.source a { color: #b35a1a; text-decoration: none; border-bottom: 1px dotted #d9a86c; }
+p.source a:hover { color: #7a3a0e; border-bottom-style: solid; }
+
+p.source-note {
+    font-size: 0.82em;
+    color: #54616e;
+    margin: -2px 0 12px 0;
+    line-height: 1.45;
+    font-style: italic;
+}
+p.source-note b { color: #1a2733; font-style: normal; }
+
+.compare {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #d0d8df;
+    border-radius: 4px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 0 rgba(26, 39, 51, 0.04);
+}
+
+.panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2d4a64;
+    border-bottom: 1px solid #e4e9ee;
+    padding-bottom: 6px;
+}
+
+.orig-single { margin: 0; }
+.orig-single img {
+    display: block;
+    margin: 0 auto;
+    max-width: 580px;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+}
+.orig-single figcaption {
+    font-size: 0.82em;
+    color: #54616e;
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+    max-width: 60em;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+svg#chart {
+    width: 100%;
+    height: 320px;
+    background: #fbfcfd;
+    display: block;
+}
+
+.axis text { font-size: 11px; fill: #2d4a64; }
+.axis path, .axis line { stroke: #b6c0c9; }
+.axis .tick line { stroke: #e4e9ee; }
+
+.bar-value { font-size: 11px; fill: #1a2733; font-weight: 600; }
+.bar-pct   { font-size: 10px; fill: #54616e; }
+
+.panel-title { font-size: 11px; fill: #54616e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ============================================================
+   TEMA UNIFICADO PORTFOLIO A — Editorial Magazine
+   Paleta: terracota #b8392a + creme #f5efe6 + grafite #1c1f29
+   Tipografia: serif (Georgia) em h1/h3 + sans em body
+   Sobrescreve "page chrome" sem afetar internals do chart.
+   ============================================================ */
+body {
+    background: #f5efe6 !important;
+    color: #1c1f29 !important;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+    margin: 40px auto !important;
+    max-width: 1180px !important;
+    padding: 0 32px !important;
+    line-height: 1.55 !important;
+}
+h1 {
+    font-family: 'Georgia', 'Times New Roman', serif !important;
+    font-weight: 400 !important;
+    font-size: 2.1em !important;
+    letter-spacing: -0.012em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 6px 0 !important;
+    line-height: 1.15 !important;
+}
+h2 {
+    font-size: 0.95em !important;
+    color: #54616e !important;
+    font-weight: 400 !important;
+    margin: 0 0 22px 0 !important;
+    font-style: normal !important;
+    line-height: 1.45 !important;
+}
+h2 i { color: #b8392a !important; font-style: italic !important; }
+.compare { gap: 20px !important; margin-top: 20px !important; }
+.panel {
+    background: #ffffff !important;
+    border: 1px solid #ddd4c4 !important;
+    border-radius: 4px !important;
+    padding: 24px 28px !important;
+    box-shadow: 0 1px 0 rgba(28, 31, 41, 0.04) !important;
+}
+.panel h3 {
+    font-family: 'Georgia', serif !important;
+    font-weight: 400 !important;
+    font-size: 1.2em !important;
+    color: #1c1f29 !important;
+    margin: 0 0 14px 0 !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #ede5cd !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+}
+p.source {
+    color: #54616e !important;
+    margin: -4px 0 14px 0 !important;
+    font-size: 0.84em !important;
+    line-height: 1.5 !important;
+}
+p.source a {
+    color: #b8392a !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted #d99488 !important;
+}
+p.source a:hover {
+    color: #7a1d12 !important;
+    border-bottom-style: solid !important;
+}
+p.note {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    max-width: 64em !important;
+    margin: 18px 0 !important;
+}
+p.note b { color: #1c1f29 !important; }
+p.subnote {
+    color: #54616e !important;
+    line-height: 1.6 !important;
+    font-size: 0.88em !important;
+    margin: 0 0 16px 0 !important;
+}
+p.subnote b { color: #1c1f29 !important; }
+
+/* === Polimento === */
+.bar-total {
+    filter: drop-shadow(0 1px 2px rgba(28, 31, 41, 0.08));
+    transition: filter 0.18s ease;
+}
+.bar-total:hover {
+    filter: drop-shadow(0 3px 8px rgba(28, 31, 41, 0.20)) brightness(1.06);
+}
+.stack-seg { transition: filter 0.18s ease; }
+.stack-seg:hover { filter: brightness(1.08); }
+.bar-value, .stack-pct, .callout-pct {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+.axis path, .axis line { stroke: #ddd4c4; }
+
+/* === Polimento dos painéis — sombra mais polida === */
+.panel {
+    box-shadow: 0 2px 12px -4px rgba(28, 31, 41, 0.08), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+    transition: box-shadow 0.25s ease !important;
+}
+.panel:hover {
+    box-shadow: 0 6px 24px -8px rgba(28, 31, 41, 0.16), 0 1px 0 rgba(28, 31, 41, 0.02) !important;
+}
+.panel h3 {
+    border-bottom: 1px solid #ddd4c4 !important;
+}
+
+/* === Back-link (botão "voltar ao portfólio") — Editorial === */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 7px 14px;
+    background: #ffffff;
+    border: 1px solid #ddd4c4;
+    border-radius: 4px;
+    color: #b8392a;
+    text-decoration: none;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 0.92em;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(28, 31, 41, 0.05);
+}
+.back-link:hover {
+    background: #faf5ec;
+    transform: translateX(-3px);
+    box-shadow: 0 3px 8px rgba(28, 31, 41, 0.12);
+    color: #7a1d12;
+}
