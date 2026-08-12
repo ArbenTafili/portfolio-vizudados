@@ -73,4 +73,4 @@ The generated `dist/` folders and dependencies are intentionally not versioned. 
 
 ## Academic context
 
-This project was delivered as an academic group assignment. The original report is available in [RelatorioVizuDados_ArbenGiovana.pdf](RelatorioVizuDados_ArbenGiovana.pdf).
+This project was delivered as an academic group assignment by **Arben and Giovana**. The original report is available in [RelatorioVizuDados_ArbenGiovana.pdf](RelatorioVizuDados_ArbenGiovana.pdf).
